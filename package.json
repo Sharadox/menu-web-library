@@ -1,9 +1,9 @@
 {
   "name": "@sharadox/menu-web-library",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Phone menus that behave: useMenu opens and closes it, locks the page behind, closes on any link or button tapped in the bar or menu, on Escape and when the screen widens.",
   "private": false,
-  "license": "SEE LICENSE IN LICENCA.md",
+  "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
@@ -22,9 +22,8 @@
   },
   "files": [
     "distribution",
-    "LICENCA.md",
     "LICENSE.md",
-    "NOTICE.md",
+    "source/license",
     "llms.txt",
     "CHANGELOG.md"
   ],
@@ -52,7 +51,7 @@
     "type-check": "tsc --noEmit",
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
-    "documentation": "typedoc",
+    "documentation:build": "typedoc",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build",
     "prepare": "turborepo-configuration library && (husky || true)"
   },
