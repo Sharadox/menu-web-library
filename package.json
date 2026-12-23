@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/menu-web-library",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Phone menus that behave: useMenu opens and closes it, locks the page behind, closes on any link or button tapped in the bar or menu, on Escape and when the screen widens.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -63,7 +63,7 @@
     "*.{json,md,yml,yaml,scss}": "prettier --write"
   },
   "dependencies": {
-    "@sharadox/web-library": "^0.11.1"
+    "@sharadox/web-library": "0.12.1-development.75"
   },
   "devDependencies": {
     "@sharadox/es-lint-configuration-web-library": "^0.1.3",
