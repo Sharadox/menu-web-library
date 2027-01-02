@@ -1,0 +1,91 @@
+{
+  "name": "@sharadox/menu-web-library",
+  "description": "Phone menus that behave: useMenu opens and closes it, locks the page behind, closes on any link or button tapped in the bar or menu, on Escape and when the screen widens.",
+  "homepage": "https://sharadox.com/en/documentation/menu-web-library",
+  "install": "pnpm add @sharadox/menu-web-library",
+  "guide": "Phone menus that behave, whatever they look like. `useMenu` is the behavior; the design stays with each site.\n\n```tsx\nimport { useMenu } from \"@sharadox/menu-web-library/use-menu\";\n\nconst menu = useMenu({ wide: \"(min-width: 1101px)\" });\n\n<header {...menu.closer}>\n  <a href=\"/\">Logo</a>\n  <button type=\"button\" {...menu.toggle} aria-label={menu.open ? \"Close menu\" : \"Open menu\"} />\n</header>;\n{\n  menu.open && (\n    <nav id=\"menu\" data-lenis-prevent {...menu.closer}>\n      …\n    </nav>\n  );\n}\n```\n\n- **`useMenu({ wide, id? })`** returns `{ open, close, toggle, closer }`:\n  - `toggle`: spread on the menu button. It opens and closes the menu and sets `aria-expanded` and `aria-controls` (`id`, \"menu\" by default).\n  - `closer`: spread on the bar and on the menu. Any link or button tapped inside, other than the menu button, closes the menu: the logo, a section, the language or the call to action.\n  - While open, the page behind doesn't scroll, and Escape or a screen wider than `wide` (a tablet turned) closes it.\n- **Build the menu for every screen:** put it beside the bar, not inside it (a blurred bar would shrink it to the bar's size), and let it scroll when it doesn't fit, as on a phone held sideways (`overflow-y: auto`; with smooth scrolling, `data-lenis-prevent`).",
+  "modules": [
+    {
+      "name": "use-menu",
+      "summary": "",
+      "exports": [
+        {
+          "name": "useMenu",
+          "kind": "function",
+          "import": "@sharadox/menu-web-library/use-menu",
+          "signatures": ["useMenu(properties: MenuOptions): Menu"],
+          "summary": "A phone menu's behavior. While it is open the page behind stays put, and it closes on Escape, when the screen\nwidens past `wide` (a tablet turned), and on any link or button tapped in the bar or the menu: the logo, a section,\nthe language or the call to action alike.",
+          "examples": [
+            "const menu = useMenu({ wide: \"(min-width: 1101px)\" });\n<header {...menu.closer}>… <button {...menu.toggle} aria-label=\"Menu\" /></header>\n{menu.open && <nav id=\"menu\" {...menu.closer}>…</nav>}"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "MenuOptions",
+          "kind": "interface",
+          "import": "@sharadox/menu-web-library/use-menu/type",
+          "signatures": ["interface MenuOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "wide",
+              "type": "string",
+              "optional": false,
+              "summary": "The media query where the bar has room for everything, so the menu closes: \"(min-width: 1101px)\".",
+              "default": ""
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "optional": true,
+              "summary": "The menu element's id, for the button's `aria-controls`. Defaults to \"menu\".",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "Menu",
+          "kind": "interface",
+          "import": "@sharadox/menu-web-library/use-menu/type",
+          "signatures": ["interface Menu"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "close",
+              "type": "() => void",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "toggle",
+              "type": "{ aria-expanded: boolean; aria-controls: string; data-menu-toggle: \"\"; onClick: () => void }",
+              "optional": false,
+              "summary": "Spread on the menu button: it opens and closes the menu, and says so to assistive technology.",
+              "default": ""
+            },
+            {
+              "name": "closer",
+              "type": "{ onClickCapture: (event: MouseEvent<HTMLElement>) => void }",
+              "optional": false,
+              "summary": "Spread on the bar and on the menu: any link or button tapped inside them, other than the menu button, closes it.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}
